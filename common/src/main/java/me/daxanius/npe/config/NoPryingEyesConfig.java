@@ -56,6 +56,10 @@ public class NoPryingEyesConfig {
         return signing_mode == SigningMode.ON_DEMAND;
     }
 
+    public boolean shouldSendKey(boolean serverEnforcesSecureChat) {
+        return !noKey() && (!onDemand() || serverEnforcesSecureChat);
+    }
+
     public boolean tempSign() {
         return tempSign;
     }
